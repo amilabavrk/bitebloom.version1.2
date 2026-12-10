@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe | BiteBloom</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js" defer></script>
+
+  <!-- Data first, then shared card helpers, then this page's logic -->
+  <script src="data/prices.js" defer></script>
+  <script src="data/recipes.js" defer></script>
+  <script src="data/calculator.js" defer></script>
+  <script src="data/online-recipes.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="recipe.js" defer></script>
+</head>
+
+<body>
+  <nav class="top-nav">
+    <a href="index.html" class="nav-logo">BiteBloom <span aria-hidden="true">🌱</span></a>
+    <div class="nav-links">
+      <a href="index.html#cook">Cook today</a>
+      <a href="index.html#leftovers">Leftovers</a>
+      <a href="index.html#recipes">Recipes</a>
+      <a href="index.html#online">Online</a>
+      <!-- Look of the page: student = colourful, busy = calm (theme.js) -->
+      <div class="mode-switch" role="group" aria-label="Choose your look">
+        <button type="button" data-mode="student" aria-pressed="false" title="Student look: colourful &amp; fun">🎓</button>
+        <button type="button" data-mode="busy" aria-pressed="false" title="Busy look: calm &amp; clean">⏰</button>
+      </div>
+      <a href="meal-plan.html" class="nav-cta">📅 Meal plan</a>
+    </div>
+  </nav>
+
+  <main class="recipe-page">
+    <a href="index.html" class="back-link">← Back to all recipes</a>
+
+    <!-- recipe.js fills this with the recipe from the link (?id=...) -->
+    <div id="recipe-content">
+      <p>Loading recipe…</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>BiteBloom 🌱 – Less planning. More enjoying.</p>
+    <p>Food photos: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> &amp; <a href="https://www.istockphoto.com" target="_blank" rel="noopener">iStock</a></p>
+  </footer>
+</body>
+</html>

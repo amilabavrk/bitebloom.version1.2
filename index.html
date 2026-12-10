@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BiteBloom | Your Meal Planner</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- theme.js first: it sets the student/busy look as early as possible -->
+  <script src="theme.js" defer></script>
+  <!-- Data first, then the page logic (defer keeps this order) -->
+  <script src="data/prices.js" defer></script>
+  <script src="data/recipes.js" defer></script>
+  <script src="data/calculator.js" defer></script>
+  <script src="data/online-recipes.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Top bar: logo + quick links (stays at the top while scrolling) -->
+  <nav class="top-nav">
+    <a href="index.html" class="nav-logo">BiteBloom <span aria-hidden="true">🌱</span></a>
+    <div class="nav-links">
+      <a href="#cook">Cook today <span class="nav-arrow" aria-hidden="true">↓</span></a>
+      <a href="#leftovers">Leftovers <span class="nav-arrow" aria-hidden="true">↓</span></a>
+      <a href="#recipes">Recipes <span class="nav-arrow" aria-hidden="true">↓</span></a>
+      <a href="#online">Online <span class="nav-arrow" aria-hidden="true">↓</span></a>
+      <!-- Look of the page: student = colourful, busy = calm (theme.js) -->
+      <div class="mode-switch" role="group" aria-label="Choose your look">
+        <button type="button" data-mode="student" aria-pressed="false" title="Student look: colourful &amp; fun">🎓</button>
+        <button type="button" data-mode="busy" aria-pressed="false" title="Busy look: calm &amp; clean">⏰</button>
+      </div>
+      <a href="meal-plan.html" class="nav-cta">📅 Meal plan</a>
+    </div>
+  </nav>
+
+  <!-- Big welcome area at the top of the homepage -->
+  <header class="hero">
+    <!-- Floating food emojis – only visible in the student look -->
+    <div class="hero-floaters" aria-hidden="true">
+      <span>🍕</span><span>🥑</span><span>🍜</span><span>🥕</span>
+      <span>🍓</span><span>🌮</span><span>🥦</span><span>🍋</span>
+    </div>
+    <div class="hero-text">
+      <p class="hero-kicker">For busy students &amp; busy people</p>
+      <h1 class="brand-name">
+        BiteBloom <span class="plant-icon" aria-hidden="true">🌱</span>
+      </h1>
+      <p class="brand-slogan">Less planning. More enjoying.</p>
+      <p class="brand-description">
+        Your smart, sustainable meal planner: cheap, quick and healthy
+        recipes that turn yesterday's leftovers into today's meal.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#cook" class="button-link">Find my meal</a>
+        <a href="meal-plan.html" class="button-link button-light">Plan my week</a>
+      </div>
+
+      <ul class="hero-features">
+        <li>💶 Under €3</li>
+        <li>⏱️ 15–30 min</li>
+        <li>🧠 Brain food</li>
+        <li>♻️ Less waste</li>
+      </ul>
+    </div>
+
+    <div class="hero-image">
+      <img src="images/Creamy Tomato Pasta.avif" alt="A bowl of creamy tomato pasta">
+    </div>
+  </header>
+
+  <main>
+
+    <!-- "Where do you want to start?" – big buttons that jump down the page -->
+    <nav class="jump-bar" aria-label="Jump to a part of the page">
+      <p class="jump-title">
+        Where do you want to start?
+        <span>Click a box and we'll take you there ↓</span>
+      </p>
+      <div class="jump-links">
+        <a href="#you" class="jump-link">
+          <span class="jump-emoji" aria-hidden="true">🎓</span>
+          <strong>Who are you?</strong>
+          <small>Student or busy person</small>
+          <span class="jump-arrow" aria-hidden="true">↓</span>
+        </a>
+        <a href="#cook" class="jump-link">
+          <span class="jump-emoji" aria-hidden="true">🍽️</span>
+          <strong>Cook today</strong>
+          <small>Find a meal that fits you</small>
+          <span class="jump-arrow" aria-hidden="true">↓</span>
+        </a>
+        <a href="#leftovers" class="jump-link">
+          <span class="jump-emoji" aria-hidden="true">♻️</span>
+          <strong>Leftovers</strong>
+          <small>Use up yesterday's food</small>
+          <span class="jump-arrow" aria-hidden="true">↓</span>
+        </a>
+        <a href="#recipes" class="jump-link">
+          <span class="jump-emoji" aria-hidden="true">🌼</span>
+          <strong>All recipes</strong>
+          <small>Browse everything</small>
+          <span class="jump-arrow" aria-hidden="true">↓</span>
+        </a>
+        <a href="#online" class="jump-link">
+          <span class="jump-emoji" aria-hidden="true">🌐</span>
+          <strong>Online</strong>
+          <small>Search ~300 more recipes</small>
+          <span class="jump-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </nav>
+
+    <section class="user-selection" id="you">
+    <span class="step-number">1</span>
+
+    <h2>Let's make cooking easier for you!</h2>
+    <p>What best describes your everyday life?</p>
+
+    <div class="user-options">
+
+        <button class="user-option"
+                data-user="student">
+        🎓 I'm a student
+        </button>
+
+        <button class="user-option"
+                data-user="busy">
+        ⏰ I'm a busy person
+        </button>
+
+    </div>
+
+    <p id="user-message">
+        Choose an option to personalize BiteBloom.
+    </p>
+
+    </section>
+
+    <section class="meal-preferences" id="cook">
+    <span class="step-number">2</span>
+    <h2>🍽️ What should I cook today?</h2>
+    <p>Tell BiteBloom a little about your day.</p>
+
+    <form id="meal-preferences-form">
+
+        <label for="cooking-time">
+        How much time do you have?
+        </label>
+        <select id="cooking-time">
+        <option value="15">15 minutes</option>
+        <option value="30" selected>30 minutes</option>
+        <option value="60">Up to 60 minutes</option>
+        </select>
+
+        <label for="meal-budget">
+        Maximum budget per serving
+        </label>
+        <select id="meal-budget">
+        <option value="2">€2</option>
+        <option value="3" selected>€3</option>
+        <option value="5">€5</option>
+        </select>
+
+        <label for="meal-servings">
+        How many servings?
+        </label>
+        <select id="meal-servings">
+        <option value="1">1 serving</option>
+        <option value="2" selected>2 servings</option>
+        <option value="4">4 servings</option>
+        </select>
+
+        <h3>🥑 Dietary Preferences & Allergies</h3>
+
+        <label for="diet-type">Dietary preference</label>
+        <select id="diet-type">
+        <option value="none">No dietary restrictions</option>
+        <option value="pescatarian">Pescatarian (no meat, fish is okay)</option>
+        <option value="vegetarian">Vegetarian</option>
+        <option value="vegan">Vegan</option>
+        </select>
+
+        <label class="diet-checkbox">
+        <input type="checkbox" id="halal-only">
+        I only want halal-suitable recipes
+        </label>
+
+        <fieldset class="allergy-options">
+        <legend>Do you need to avoid any allergens?</legend>
+
+        <label><input type="checkbox" name="allergen"
+            value="gluten"> Cereals containing gluten</label>
+
+        <label><input type="checkbox" name="allergen"
+            value="milk"> Milk</label>
+
+        <label><input type="checkbox" name="allergen"
+            value="eggs"> Eggs</label>
+
+        <label><input type="checkbox" name="allergen"
+            value="peanuts"> Peanuts</label>
+
+        <label><input type="checkbox" name="allergen"
+            value="nuts"> Tree nuts</label>
+
+        <label><input type="checkbox" name="allergen"
+            value="soy"> Soybeans</label>
+
+        <label><input type="checkbox" name="allergen"
+            value="sesame"> Sesame</label>
+
+        <label><input type="checkbox" name="allergen"
+            value="fish"> Fish</label>
+
+        <label><input type="checkbox" name="allergen"
+            value="crustaceans"> Crustaceans</label>
+
+        <label><input type="checkbox" name="allergen"
+            value="molluscs"> Molluscs</label>
+
+        <label><input type="checkbox" name="allergen"
+            value="celery"> Celery</label>
+
+        <label><input type="checkbox" name="allergen"
+            value="mustard"> Mustard</label>
+
+        <label><input type="checkbox" name="allergen"
+            value="lupin"> Lupin</label>
+
+        <label><input type="checkbox" name="allergen"
+            value="sulphites"> Sulphur dioxide / sulphites</label>
+        </fieldset>
+
+        <p class="allergy-warning">
+        Allergy information is provided for guidance only.
+        Always check product labels and possible cross-contact.
+        </p>
+
+        <button type="submit">
+        Find my meal 🌱
+        </button>
+
+    </form>
+
+    <div id="recipe-recommendations"
+        aria-live="polite"></div>
+    </section>
+
+    <section class="leftovers-section" id="leftovers">
+      <span class="step-number">3</span>
+      <h2>♻️ What's left from yesterday?</h2>
+      <p>
+        Tick what you still have – BiteBloom finds recipes that use it up,
+        so nothing ends up in the bin.
+      </p>
+
+      <!-- script.js creates the checkboxes from data/recipes.js -->
+      <h3>Cooked food</h3>
+      <div id="leftover-cooked" class="leftover-options"></div>
+
+      <h3>Ingredients</h3>
+      <div id="leftover-ingredients" class="leftover-options"></div>
+
+      <p class="leftover-hint">
+        Your diet, halal and allergen choices from above are respected.
+      </p>
+
+      <button id="find-leftover-recipes" type="button">
+        Use my leftovers 🌱
+      </button>
+
+      <div id="leftover-recommendations" aria-live="polite"></div>
+    </section>
+
+
+    <section class="recipes" id="recipes">
+      <h2>🌼 All BiteBloom recipes</h2>
+      <p>Cheap, quick, healthy – and good for the planet.</p>
+
+      <!-- The cards are created by script.js from data/recipes.js -->
+      <div id="all-recipes" class="recipe-grid"></div>
+
+      <!-- Online recipes that passed the BiteBloom check (script.js, part 5) -->
+      <h3 class="online-approved-title">✅ More BiteBloom-approved recipes from the web</h3>
+      <p id="online-approved-intro" class="online-hint">
+        Cheap, quick and healthy recipes from TheMealDB – checked by our BiteBloom rules.
+      </p>
+      <div id="online-approved" aria-live="polite">
+        <p>⏳ Checking recipes from TheMealDB…</p>
+      </div>
+    </section>
+
+    <section class="online-section" id="online">
+      <span class="step-number">🌐</span>
+      <h2>🌐 More recipes online</h2>
+      <p>
+        Want something new? Search all ~300 recipes from
+        <a href="https://www.themealdb.com" target="_blank" rel="noopener">TheMealDB</a>.
+        Recipes that meet our standard are marked ✅ BiteBloom approved and shown first.
+        Your diet, halal and allergen choices from above are respected.
+      </p>
+
+      <form id="online-search-form" class="online-search">
+        <label for="online-query" class="visually-hidden">Dish or ingredient</label>
+        <input type="search" id="online-query"
+               placeholder="Dish, ingredient or cuisine, e.g. curry, lentils, Indian">
+        <button type="submit">Search 🔍</button>
+      </form>
+
+      <div class="online-categories">
+        <button type="button" class="idea-button online-category" data-category="Vegetarian">🥕 Vegetarian</button>
+        <button type="button" class="idea-button online-category" data-category="Vegan">🌱 Vegan</button>
+        <button type="button" class="idea-button online-category" data-category="Chicken">🍗 Chicken</button>
+        <button type="button" class="idea-button online-category" data-category="Beef">🥩 Beef</button>
+        <button type="button" class="idea-button online-category" data-category="Seafood">🐟 Fish</button>
+        <button type="button" class="idea-button online-category" data-category="Pasta">🍝 Pasta</button>
+        <button type="button" class="idea-button online-category" data-category="Breakfast">🍳 Breakfast</button>
+        <button type="button" class="idea-button" id="online-random">🎲 Surprise me</button>
+      </div>
+
+      <p class="online-hint">
+        ✅ BiteBloom approved = no dessert, no expensive ingredients, max. 12 ingredients,
+        about 45 min or less, at least 2 vegetables or legumes, little cream/butter/sugar,
+        not deep-fried, max. one kind of meat and little processed meat.
+        Recipes without the badge are shown too, but don't meet all of these rules.
+        No prices yet, and diet, halal and allergens are guessed from the ingredient list – always check!
+      </p>
+
+      <div id="online-results" aria-live="polite"></div>
+    </section>
+
+    <!-- Call-to-action banner for the meal plan page -->
+    <section class="cta-banner">
+      <h2>📅 Cook once, eat twice</h2>
+      <p>Plan your week, reuse leftovers and get one shopping list with real prices.</p>
+      <a href="meal-plan.html" class="button-link">Plan my meals &amp; shopping list</a>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>BiteBloom 🌱 – Less planning. More enjoying.</p>
+    <p>Food photos: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> &amp; <a href="https://www.istockphoto.com" target="_blank" rel="noopener">iStock</a></p>
+  </footer>
+
+</body>
+</html>
