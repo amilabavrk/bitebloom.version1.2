@@ -1,5 +1,5 @@
 /* =====================================================
-   BiteBloom – stylesheet (design v2)
+   Tomorrow's Plate – stylesheet (design v2)
    All colours live in the variables below, so you can
    change the whole look in one place.
    ===================================================== */
@@ -162,7 +162,7 @@ section[id] {
 }
 
 .brand-name {
-  font-size: 60px;
+  font-size: 54px;
   margin: 14px 0 6px;
 }
 
@@ -627,6 +627,11 @@ select {
 .show-more {
   display: block;
   margin: 24px auto 0;
+}
+
+/* "Plan a zero-waste week" on the meal plan page */
+.zero-waste-button {
+  margin: 18px 0 6px;
 }
 
 /* "Add to my meal plan" on the recipe page */
@@ -1600,4 +1605,61 @@ body.theme-student {
   .hero-floaters {
     display: none !important;
   }
+}
+
+
+/* ---------- Calories & protein ---------- */
+.card-nutrition {
+  margin: 4px 0 8px;
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--green-dark);
+}
+
+.nutrition-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 18px 0;
+  padding: 18px;
+  border-radius: var(--radius);
+  background: var(--yellow-pale);
+}
+
+.nutrition-item {
+  flex: 1 1 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px;
+  border-radius: var(--radius-small);
+  background: var(--white);
+}
+
+.nutrition-number {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--green-dark);
+}
+
+.nutrition-label {
+  font-size: 14px;
+  color: var(--text-soft);
+}
+
+.nutrition-note {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-soft);
+  text-align: center;
+}
+
+body.theme-student .nutrition-box {
+  background: linear-gradient(135deg, #FFE5E3, #FFF3CC);
+}
+
+.nutrition-estimate {
+  border: 2px dashed var(--yellow);
 }

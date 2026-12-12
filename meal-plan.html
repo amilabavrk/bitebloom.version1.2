@@ -3,21 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Meal Plan | BiteBloom</title>
+  <title>My Meal Plan | Tomorrow's Plate</title>
   <link rel="stylesheet" href="style.css">
   <script src="theme.js" defer></script>
 
   <!-- Data first, then the meal plan logic -->
   <script src="data/prices.js" defer></script>
   <script src="data/recipes.js" defer></script>
+  <script src="data/more-recipes.js" defer></script>
   <script src="data/calculator.js" defer></script>
+  <script src="data/nutrition.js" defer></script>
   <script src="data/online-recipes.js" defer></script>
   <script src="meal-plan.js" defer></script>
 </head>
 
 <body>
   <nav class="top-nav">
-    <a href="index.html" class="nav-logo">BiteBloom <span aria-hidden="true">🌱</span></a>
+    <a href="index.html" class="nav-logo">Tomorrow's Plate <span aria-hidden="true">🍽️</span></a>
     <div class="nav-links">
       <a href="index.html#cook">Cook today</a>
       <a href="index.html#leftovers">Leftovers</a>
@@ -43,7 +45,12 @@
 
     <section class="plan-section">
       <h3>♻️ Quick ideas: cook once, eat twice</h3>
+      <p>Pick a pair – day 1 makes extra, day 2 uses it up.</p>
       <div id="plan-ideas" class="plan-ideas"></div>
+
+      <button id="zero-waste-week" type="button" class="zero-waste-button">
+        🗓️ Plan a zero-waste week for me
+      </button>
 
       <h3>🗓️ Your days</h3>
       <div id="plan-days"></div>
@@ -70,7 +77,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>BiteBloom 🌱 – Less planning. More enjoying.</p>
+    <p>Tomorrow's Plate 🍽️ – Cook today. Save time tomorrow.</p>
     <p>Food photos: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> &amp; <a href="https://www.istockphoto.com" target="_blank" rel="noopener">iStock</a></p>
   </footer>
 </body>

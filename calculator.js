@@ -1,5 +1,5 @@
 // =====================================================
-// BiteBloom – calculator
+// Tomorrow's Plate – calculator
 // Small helper functions that the other scripts use.
 // Needs prices.js and recipes.js to be loaded first.
 // =====================================================
@@ -43,7 +43,7 @@ function calculateIngredientCost(ingredientId, quantity) {
 // Leftovers from yesterday are free, so they are skipped.
 function calculateRecipeCost(recipeId) {
   const recipe = getRecipeById(recipeId);
-  // Online recipes have no BiteBloom prices
+  // Online recipes have no Tomorrow's Plate prices
   if (!recipe || recipe.online) {
     return null;
   }

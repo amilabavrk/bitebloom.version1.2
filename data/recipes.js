@@ -1,5 +1,5 @@
 // =====================================================
-// BiteBloom – recipe database
+// Tomorrow's plate – recipe database
 // Every recipe is one object. The website reads everything
 // (cards, filters, recipe page, shopping list) from here.
 //

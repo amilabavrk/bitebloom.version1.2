@@ -1,5 +1,5 @@
 // =====================================================
-// BiteBloom – one page for every recipe (recipe.html)
+// Tomorrow's Plate – one page for every recipe (recipe.html)
 // The link decides which recipe is shown:
 //   recipe.html?id=red-lentil-soup&servings=4
 // Online recipes (id starts with "mealdb-") are loaded from
@@ -107,7 +107,7 @@ function renderShoppingList(servings) {
 
   if (recipe.online) {
     document.getElementById("total-cost").textContent =
-      "💶 No BiteBloom price yet – this is an online recipe.";
+      "💶 No Tomorrow's Plate price yet – this is an online recipe.";
     return;
   }
 
@@ -123,7 +123,7 @@ function renderShoppingList(servings) {
 
 function renderRecipe() {
   content.innerHTML = "";
-  document.title = recipe.name + " | BiteBloom";
+  document.title = recipe.name + " | Tomorrow's Plate";
 
   const title = document.createElement("h2");
   title.textContent = recipe.emoji + " " + recipe.name;
@@ -145,8 +145,8 @@ function renderRecipe() {
   const tags = document.createElement("div");
   tags.className = "tags";
   if (recipe.online) {
-    const approved = recipe.bitebloomCheck && recipe.bitebloomCheck.approved;
-    tags.appendChild(createTag(approved ? "✅ BiteBloom approved" : "🌐 Online recipe", "tag-online"));
+    const approved = recipe.plateCheck && recipe.plateCheck.approved;
+    tags.appendChild(createTag(approved ? "✅ Tomorrow's Plate approved" : "🌐 Online recipe", "tag-online"));
     if (recipe.preparationTime) {
       tags.appendChild(createTag("⏱ ~" + recipe.preparationTime + " min (estimate)"));
     }
@@ -162,6 +162,27 @@ function renderRecipe() {
     tags.appendChild(createTag(healthLabels[benefit], "tag-health"));
   });
   content.appendChild(tags);
+
+  // Calories & protein per serving
+  // (own recipes: calculated, approved online recipes: rough estimate)
+  const nutrition = typeof getNutrition === "function" ? getNutrition(recipe) : null;
+  if (nutrition) {
+    const approx = nutrition.estimate || !nutrition.complete ? "~" : "";
+    const note = nutrition.estimate
+      ? "Rough estimate: the online recipe gives amounts as text (like “1 cup”) and no number of " +
+        "servings, so we guessed the weights and about " + nutrition.servings + " servings."
+      : "Estimated from standard nutrition tables. Food you keep for tomorrow is not counted.";
+    const box = document.createElement("div");
+    box.className = "nutrition-box" + (nutrition.estimate ? " nutrition-estimate" : "");
+    box.innerHTML =
+      '<div class="nutrition-item"><span class="nutrition-number">' + approx + nutrition.kcal +
+      '</span><span class="nutrition-label">🔥 kcal per serving</span></div>' +
+      '<div class="nutrition-item"><span class="nutrition-number">' + approx + nutrition.protein +
+      ' g</span><span class="nutrition-label">💪 protein per serving</span></div>' +
+      '<p class="nutrition-note"></p>';
+    box.querySelector(".nutrition-note").textContent = note;
+    content.appendChild(box);
+  }
 
   // Leftover connections (cook once, eat twice)
   if (recipe.usesLeftovers) {
@@ -185,15 +206,15 @@ function renderRecipe() {
     source.target = "_blank";
     source.rel = "noopener";
     source.textContent = "Original recipe →";
-    if (recipe.bitebloomCheck && recipe.bitebloomCheck.approved) {
+    if (recipe.plateCheck && recipe.plateCheck.approved) {
       addInfoBox(content, "online-box",
-        "✅ BiteBloom approved: " + recipe.bitebloomCheck.highlights.join(" · ") +
-        ". Recipe from TheMealDB, checked automatically by our BiteBloom rules.", source);
+        "✅ Tomorrow's Plate approved: " + recipe.plateCheck.highlights.join(" · ") +
+        ". Recipe from TheMealDB, checked automatically by our Tomorrow's Plate rules.", source);
     } else {
       addInfoBox(content, "online-box",
-        "🌐 This recipe comes from TheMealDB and does not meet all BiteBloom rules" +
-        (recipe.bitebloomCheck && recipe.bitebloomCheck.failed.length
-          ? " (" + recipe.bitebloomCheck.failed.join(", ") + ")."
+        "🌐 This recipe comes from TheMealDB and does not meet all Tomorrow's Plate rules" +
+        (recipe.plateCheck && recipe.plateCheck.failed.length
+          ? " (" + recipe.plateCheck.failed.join(", ") + ")."
           : "."), source);
     }
 
@@ -311,7 +332,7 @@ function addMealPlanButton(parent) {
   message.setAttribute("aria-live", "polite");
 
   button.addEventListener("click", function() {
-    const plan = JSON.parse(localStorage.getItem("bitebloom-meal-plan") || "[]");
+    const plan = JSON.parse(localStorage.getItem("tomorrows-plate-meal-plan") || "[]");
 
     if (plan.length >= 7) {
       message.textContent = "Your plan already has 7 days. Remove a day first.";
@@ -324,7 +345,7 @@ function addMealPlanButton(parent) {
     }
 
     plan.push(recipe.id);
-    localStorage.setItem("bitebloom-meal-plan", JSON.stringify(plan));
+    localStorage.setItem("tomorrows-plate-meal-plan", JSON.stringify(plan));
 
     message.textContent = "✅ Added as day " + plan.length + ". ";
     const link = document.createElement("a");

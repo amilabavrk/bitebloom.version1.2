@@ -1,15 +1,40 @@
 // =====================================================
-// BiteBloom – look & animations (all pages)
+// Tomorrow's Plate – look & animations (all pages)
 // 1. Student look (colourful, playful) or busy look (calm, clean)
 // 2. Sections slide in softly when you scroll to them
 // 3. The menu shows where you are on the page
 // 4. Confetti when you switch to the student look 🎉
 //
 // If the visitor's device is set to "reduce motion",
-// BiteBloom keeps everything still (no moving animations).
+// Tomorrow's Plate keeps everything still (no moving animations).
 // =====================================================
 
-const THEME_KEY = "bitebloom-user-type";   // same key as in script.js
+const THEME_KEY = "tomorrows-plate-user-type";   // same key as in script.js
+
+
+// ---------- 0. Move saved data from our old name (runs once) ----------
+// The site used to be called "BiteBloom". Plans and choices saved
+// under the old name are copied to the new name, so nothing is lost.
+(function moveOldSavedData() {
+  const OLD = "bitebloom-";          // old prefix
+  const NEW = "tomorrows-plate-";    // new prefix
+
+  ["user-type", "meal-plan", "online-recipes"].forEach(function(name) {
+    let value = localStorage.getItem(OLD + name);
+    if (value === null) {
+      return;
+    }
+    if (localStorage.getItem(NEW + name) === null) {
+      // the check result of online recipes was renamed, too
+      value = value.split('"' + "bitebloomCheck" + '"').join('"plateCheck"');
+      localStorage.setItem(NEW + name, value);
+    }
+    localStorage.removeItem(OLD + name);
+  });
+
+  // The online catalogue is only a copy – it is simply loaded again
+  localStorage.removeItem(OLD + "online-catalog");
+})();
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -73,7 +98,10 @@ function setUpReveal() {
         observer.unobserve(entry.target);   // only animate once
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0, rootMargin: "0px 0px -60px 0px" });
+  // threshold 0: a section counts as soon as its top edge is on screen.
+  // (A percentage would never be reached by very tall sections,
+  //  e.g. a long recipe list – they would stay invisible.)
 
   items.forEach(function(item) {
     item.classList.add("reveal");

@@ -1,23 +1,23 @@
 // =====================================================
-// BiteBloom – online recipes from TheMealDB
+// Tomorrow's Plate – online recipes from TheMealDB
 // https://www.themealdb.com (free, no API key needed)
 //
-// Idea: TheMealDB has about 300 recipes. BiteBloom loads them
-// all once, checks every recipe against the BiteBloom standard
+// Idea: TheMealDB has about 300 recipes. Tomorrow's Plate loads them
+// all once, checks every recipe against the Tomorrow's Plate standard
 // (cheap, quick, healthy, eco) and only shows the ones that pass.
 //
 // 1. Talk to TheMealDB and build the "approved" catalogue
-// 2. Turn a TheMealDB "meal" into a BiteBloom recipe
+// 2. Turn a TheMealDB "meal" into a Tomorrow's Plate recipe
 //    (diet, halal and allergens are guessed from the ingredients!)
-// 3. The BiteBloom standard: the rules every online recipe must pass
+// 3. The Tomorrow's Plate standard: the rules every online recipe must pass
 // 4. Remember online recipes in the browser (localStorage)
 //
 // Load this file AFTER calculator.js and BEFORE the page scripts.
 // =====================================================
 
 const MEALDB_URL = "https://www.themealdb.com/api/json/v1/1/";
-const ONLINE_RECIPES_KEY = "bitebloom-online-recipes";   // opened / planned ones
-const CATALOG_KEY = "bitebloom-online-catalog";          // all approved ones
+const ONLINE_RECIPES_KEY = "tomorrows-plate-online-recipes";   // opened / planned ones
+const CATALOG_KEY = "tomorrows-plate-online-catalog";          // all approved ones
 const CATALOG_MAX_AGE_DAYS = 7;       // load fresh from TheMealDB once a week
 const MAX_SAVED_ONLINE = 40;          // keep the browser storage small
 const ONLINE_ID_PREFIX = "mealdb-";   // e.g. "mealdb-52772"
@@ -44,7 +44,7 @@ async function fetchMealDb(path) {
 }
 
 // The catalogue: ALL TheMealDB recipes, each already checked against
-// the BiteBloom standard (recipe.bitebloomCheck.approved).
+// the Tomorrow's Plate standard (recipe.plateCheck.approved).
 // Loaded once and kept for a week, so the page is fast and
 // still works offline afterwards.
 //
@@ -89,7 +89,7 @@ async function buildOnlineCatalog() {
   });
 
   const approved = allRecipes.filter(function(recipe) {
-    return recipe.bitebloomCheck.approved;
+    return recipe.plateCheck.approved;
   });
 
   const catalog = {
@@ -116,7 +116,7 @@ function readCatalogFromBrowser() {
   }
 }
 
-// One recipe by its BiteBloom id, e.g. "mealdb-52772" (recipe page)
+// One recipe by its Tomorrow's Plate id, e.g. "mealdb-52772" (recipe page)
 async function getOnlineRecipeById(recipeId) {
   const mealId = recipeId.replace(ONLINE_ID_PREFIX, "");
   const data = await fetchMealDb("lookup.php?i=" + encodeURIComponent(mealId));
@@ -143,10 +143,10 @@ function pickRandom(list, count) {
   return copy.slice(0, count);
 }
 
-// Only the recipes that passed the BiteBloom check
+// Only the recipes that passed the Tomorrow's Plate check
 function approvedOnly(list) {
   return list.filter(function(recipe) {
-    return recipe.bitebloomCheck && recipe.bitebloomCheck.approved;
+    return recipe.plateCheck && recipe.plateCheck.approved;
   });
 }
 
@@ -155,7 +155,7 @@ function isOnlineRecipeId(recipeId) {
 }
 
 
-// ---------- 2. TheMealDB meal -> BiteBloom recipe ----------
+// ---------- 2. TheMealDB meal -> Tomorrow's Plate recipe ----------
 
 // Word lists used to guess diet, halal status and allergens.
 // \b means "whole word", so "ham" does not match "graham".
@@ -279,9 +279,9 @@ function convertMeal(meal) {
     youtubeUrl: meal.strYoutube || ""
   };
 
-  // Does it meet the BiteBloom standard? (see part 3)
-  const check = checkBiteBloomStandard(recipe, meal.strInstructions || "");
-  recipe.bitebloomCheck = check;
+  // Does it meet the Tomorrow's Plate standard? (see part 3)
+  const check = checkPlateStandard(recipe, meal.strInstructions || "");
+  recipe.plateCheck = check;
   recipe.health = check.health;
   recipe.preparationTime = check.minutes;   // an estimate!
   return recipe;
@@ -296,10 +296,10 @@ const ALLERGEN_KEYS = [
 
 
 
-// ---------- 3. The BiteBloom standard ----------
+// ---------- 3. The Tomorrow's Plate standard ----------
 //
 // Every online recipe must pass ALL of these rules
-// to get the "✅ BiteBloom approved" badge:
+// to get the "✅ Tomorrow's Plate approved" badge:
 //
 //   1. Main meal, no dessert
 //   2. Cheap: no expensive ingredients (lamb, prawns, saffron, steak …)
@@ -380,7 +380,7 @@ function countMatches(ingredientNames, regex, exception) {
 //   approved:  true / false
 //   failed:    which rules it broke (for us, to understand the result)
 //   highlights: short "why it's good" lines for the recipe page
-function checkBiteBloomStandard(recipe, instructionText) {
+function checkPlateStandard(recipe, instructionText) {
   const names = recipe.ingredients.map(function(i) { return i.name.toLowerCase(); });
   const allNames = names.join(", ");
   const failed = [];
@@ -469,7 +469,7 @@ function loadSavedOnlineRecipes() {
 // Save (or update) one online recipe. Newest first.
 // Recipes that are in the meal plan are never thrown away.
 function saveOnlineRecipe(recipe) {
-  const planIds = JSON.parse(localStorage.getItem("bitebloom-meal-plan") || "[]");
+  const planIds = JSON.parse(localStorage.getItem("tomorrows-plate-meal-plan") || "[]");
 
   let saved = loadSavedOnlineRecipes().filter(function(r) {
     return r.id !== recipe.id;
@@ -505,4 +505,4 @@ function getSavedOnlineRecipe(recipeId) {
 // The message we show when TheMealDB can't be reached
 const ONLINE_ERROR_MESSAGE =
   "😕 Online recipes can't be loaded right now (no internet, or TheMealDB is down). " +
-  "All BiteBloom recipes still work – try again in a moment.";
+  "All Tomorrow's Plate recipes still work – try again in a moment.";

@@ -1,5 +1,5 @@
 // =====================================================
-// BiteBloom – meal plan (meal-plan.html)
+// Tomorrow's Plate – meal plan (meal-plan.html)
 // 1. Choose a recipe for each day (saved in the browser)
 // 2. Warn if a day needs leftovers that no earlier day makes
 // 3. Enter what you already have at home
@@ -8,7 +8,7 @@
 // saved in the browser by data/online-recipes.js.
 // =====================================================
 
-const PLAN_KEY = "bitebloom-meal-plan";
+const PLAN_KEY = "tomorrows-plate-meal-plan";
 const MAX_DAYS = 7;
 
 const daysBox = document.getElementById("plan-days");
@@ -61,7 +61,7 @@ function renderDays() {
     select.id = "day-" + index;
 
     const ownGroup = document.createElement("optgroup");
-    ownGroup.label = "🌱 BiteBloom recipes";
+    ownGroup.label = "🍽️ Our recipes";
     recipes.forEach(function(recipe) {
       const option = document.createElement("option");
       option.value = recipe.id;
@@ -166,6 +166,50 @@ function renderIdeas() {
       ideasBox.appendChild(button);
     });
 }
+
+
+// ---------- Zero-waste week: 3 leftover pairs + 1 extra day ----------
+
+// Mixes a list (so every click gives a new week)
+function shuffle(list) {
+  const copy = list.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function planZeroWasteWeek() {
+  // All "cook once, eat twice" pairs from recipes.js and more-recipes.js
+  const pairs = recipes
+    .filter(function(recipe) {
+      return recipe.makesLeftovers && getRecipeById(recipe.nextDayRecipe);
+    })
+    .map(function(recipe) {
+      return [recipe.id, recipe.nextDayRecipe];
+    });
+
+  // 3 pairs = 6 days
+  let week = [];
+  shuffle(pairs).slice(0, 3).forEach(function(pair) {
+    week = week.concat(pair);
+  });
+
+  // Day 7: a recipe that needs no leftovers and isn't in the plan yet
+  const extra = shuffle(recipes).find(function(recipe) {
+    return !recipe.usesLeftovers && !recipe.makesLeftovers && !week.includes(recipe.id);
+  });
+  if (extra && week.length < MAX_DAYS) {
+    week.push(extra.id);
+  }
+
+  planIds = week;
+  refreshPlan();
+}
+
+document.getElementById("zero-waste-week")
+  .addEventListener("click", planZeroWasteWeek);
 
 
 // ---------- 2. Leftover warnings ----------
@@ -339,7 +383,7 @@ function updateShoppingList() {
   if (Object.keys(mealPlan.onlineIngredients).length > 0) {
     const onlineNote = document.createElement("p");
     onlineNote.textContent =
-      "🌐 Ingredients from online recipes (marked 🌐) have no BiteBloom prices " +
+      "🌐 Ingredients from online recipes (marked 🌐) have no Tomorrow's Plate prices " +
       "and are not in the subtotal. Check your cupboard before you buy them.";
     costSummary.appendChild(onlineNote);
   }

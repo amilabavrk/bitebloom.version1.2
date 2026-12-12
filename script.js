@@ -1,10 +1,10 @@
 // =====================================================
-// BiteBloom – homepage logic (index.html)
+// Tomorrow's Plate – homepage logic (index.html)
 // 1. Student / busy person choice
 // 2. Recipe cards (shared helper, also used for results)
 // 3. "Find my meal" form: filters and sorts the recipes
 // 4. "What's left from yesterday?": recipes that use up leftovers
-// 5. Online recipes that meet the BiteBloom standard (TheMealDB)
+// 5. Online recipes that meet the Tomorrow's Plate standard (TheMealDB)
 // =====================================================
 
 
@@ -29,7 +29,7 @@ const healthLabels = {
 
 const userOptions = document.querySelectorAll(".user-option");
 const userMessage = document.getElementById("user-message");
-const USER_TYPE_KEY = "bitebloom-user-type";
+const USER_TYPE_KEY = "tomorrows-plate-user-type";
 
 function getUserType() {
   // Also read the old key from the StudyBites version
@@ -56,7 +56,7 @@ function selectUserType(type, celebrate) {
   // Display a personalized message
   if (type === "student") {
     userMessage.textContent =
-      "🎉 Hey student! BiteBloom just got colourful. " +
+      "🎉 Hey student! Tomorrow's Plate just got colourful. " +
       "We'll show you the cheapest balanced meals first.";
   } else {
     userMessage.textContent =
@@ -127,8 +127,8 @@ function createRecipeCard(recipe, servings, note) {
   tags.className = "tags";
 
   if (recipe.online) {
-    if (recipe.bitebloomCheck && recipe.bitebloomCheck.approved) {
-      tags.appendChild(createTag("✅ BiteBloom approved", "tag-online"));
+    if (recipe.plateCheck && recipe.plateCheck.approved) {
+      tags.appendChild(createTag("✅ Tomorrow's Plate approved", "tag-online"));
     } else {
       tags.appendChild(createTag("🌐 Online recipe", "tag-online"));
     }
@@ -162,6 +162,15 @@ function createRecipeCard(recipe, servings, note) {
 
   info.appendChild(tags);
 
+  // Calories & protein per serving (only for our own, checked recipes)
+  if (typeof nutritionText === "function" && nutritionText(recipe)) {
+    const nutrition = document.createElement("p");
+    nutrition.className = "card-nutrition";
+    const text = nutritionText(recipe);
+    nutrition.textContent = text.indexOf("/ serving") === -1 ? text + " / serving" : text;
+    info.appendChild(nutrition);
+  }
+
   if (note) {
     const noteText = document.createElement("p");
     noteText.className = "card-note";
@@ -181,7 +190,7 @@ function createRecipeCard(recipe, servings, note) {
   return card;
 }
 
-// Show all recipes in the "All BiteBloom recipes" section
+// Show all recipes in the "All Tomorrow's Plate recipes" section
 const allRecipesBox = document.getElementById("all-recipes");
 
 if (allRecipesBox) {
@@ -300,7 +309,7 @@ if (preferencesForm) {
     });
     resultBox.appendChild(grid);
 
-    // Extra ideas from the web that meet the BiteBloom standard
+    // Extra ideas from the web that meet the Tomorrow's Plate standard
     addOnlineIdeas(resultBox, preferences);
 
     resultBox.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -419,11 +428,11 @@ if (leftoverCookedBox && leftoverIngredientsBox) {
 }
 
 
-// ---------- 5. Online recipes that meet the BiteBloom standard ----------
+// ---------- 5. Online recipes that meet the Tomorrow's Plate standard ----------
 // data/online-recipes.js loads TheMealDB once, checks every recipe
-// against the BiteBloom standard and keeps only the approved ones.
+// against the Tomorrow's Plate standard and keeps only the approved ones.
 // They are shown in three places:
-//   a) under "All BiteBloom recipes" (with "Show more")
+//   a) under "All Tomorrow's Plate recipes" (with "Show more")
 //   b) after the "Find my meal" results
 //   c) in the "More recipes online" search
 
@@ -486,13 +495,13 @@ function onlineErrorBox() {
   return message;
 }
 
-// a) Under "All BiteBloom recipes"
+// a) Under "All Tomorrow's Plate recipes"
 if (approvedBox) {
   loadOnlineCatalog()
     .then(function(catalog) {
       const intro = document.getElementById("online-approved-intro");
       intro.textContent = catalog.approved + " of " + catalog.checked +
-        " recipes from TheMealDB passed the BiteBloom check.";
+        " recipes from TheMealDB passed the Tomorrow's Plate check.";
       showPagedRecipes(approvedBox, approvedOnly(catalog.recipes), "No approved online recipes yet.");
     })
     .catch(function() {
@@ -513,7 +522,7 @@ async function addOnlineIdeas(resultBox, preferences) {
     }
 
     const heading = document.createElement("h3");
-    heading.textContent = "✅ More BiteBloom-approved ideas from the web (no price yet):";
+    heading.textContent = "✅ More Tomorrow's Plate approved ideas from the web (no price yet):";
     resultBox.appendChild(heading);
 
     const box = document.createElement("div");
@@ -526,7 +535,7 @@ async function addOnlineIdeas(resultBox, preferences) {
 
 // c) "More recipes online" search
 //    Searches ALL TheMealDB recipes – also the ones that did not pass
-//    the BiteBloom check. Approved ones come first and keep their badge.
+//    the Tomorrow's Plate check. Approved ones come first and keep their badge.
 async function showOnlineSearch(findRecipes, headingText) {
   onlineResults.innerHTML = "";
   const loading = document.createElement("p");
@@ -545,9 +554,9 @@ async function showOnlineSearch(findRecipes, headingText) {
   const found = findRecipes(catalog.recipes);
   const fitting = fittingOnlineRecipes(found);
 
-  // BiteBloom-approved recipes first, then the rest
+  // Tomorrow's Plate approved recipes first, then the rest
   fitting.sort(function(a, b) {
-    return Number(b.bitebloomCheck.approved) - Number(a.bitebloomCheck.approved);
+    return Number(b.plateCheck.approved) - Number(a.plateCheck.approved);
   });
   const approvedCount = approvedOnly(fitting).length;
   const hidden = found.length - fitting.length;
@@ -556,7 +565,7 @@ async function showOnlineSearch(findRecipes, headingText) {
   const heading = document.createElement("h3");
   heading.textContent = headingText + " – " + fitting.length +
     (fitting.length === 1 ? " recipe" : " recipes") +
-    (fitting.length > 0 ? " (" + approvedCount + " ✅ BiteBloom approved)" : "");
+    (fitting.length > 0 ? " (" + approvedCount + " ✅ Tomorrow's Plate approved)" : "");
   onlineResults.appendChild(heading);
 
   if (hidden > 0) {
@@ -596,7 +605,7 @@ if (onlineForm && onlineResults) {
     });
   });
 
-  // "Surprise me": 6 random BiteBloom-approved recipes
+  // "Surprise me": 6 random Tomorrow's Plate approved recipes
   document.getElementById("online-random").addEventListener("click", function() {
     showOnlineSearch(function(list) {
       return pickRandom(fittingOnlineRecipes(approvedOnly(list)), 6);

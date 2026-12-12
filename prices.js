@@ -1,5 +1,5 @@
 // =====================================================
-// BiteBloom – ingredient prices
+// Tomorrow's plate – ingredient prices
 // One entry per ingredient. Prices are per PACKAGE, like on the shelf.
 //   packageSize  – how much is in one package (in "unit")
 //   packagePrice – price of one package in €
